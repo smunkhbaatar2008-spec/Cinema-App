@@ -11,11 +11,11 @@ export const PageHeader = () => {
       </span>
       <div className="flex gap-4 items-center">
         <span className="text-sm">Now showing</span>
-        <Button className={"w-8 h-8 cursor-pointer hover:bg-gray-100"}>
-          <ScanSquare className="w-4 h-4" />
+        <Button className={"size-icon cursor-pointer hover:bg-gray-100"}>
+          <ScanSquare />
         </Button>
-        <Button className={"w-8 h-8 cursor-pointer hover:bg-gray-100"}>
-          <Moon className="w-4 h-4" />
+        <Button className={"size-icon cursor-pointer hover:bg-gray-100"}>
+          <Moon />
         </Button>
       </div>
     </header>
