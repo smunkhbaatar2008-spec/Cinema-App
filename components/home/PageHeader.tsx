@@ -3,18 +3,17 @@ import { Button } from "../ui/button";
 
 export const PageHeader = () => {
   return (
-    <header className="w-full h-16.25 pb-px border-b flex items-center justify-between border-[#D6D3D1] px-20">
+    <header className="w-full h-16.25 pb-px border-b flex items-center justify-between border-[#D6D3D1] px-4 sm:px-8 lg:px-20">
       <span className="flex gap-1.5 items-center">
-        <Clapperboard className="w-9.5 h-9.5 bg-[#9F0712] rounded-xl p-2 text-white" />
-        <h1 className="font-black text-2xl">Box</h1>
-        <h1 className="font-black text-2xl">Office</h1>
+        <Clapperboard className="w-9.5 h-9.5 shrink-0 bg-[#9F0712] rounded-xl p-2 text-white" />
+        <span className="font-black text-xl sm:text-2xl whitespace-nowrap">Box Office</span>
       </span>
-      <div className="flex gap-4 items-center">
-        <span className="text-sm">Now showing</span>
-        <Button className={"size-icon cursor-pointer hover:bg-gray-100"}>
+      <div className="flex gap-2 sm:gap-4 items-center">
+        <span className="hidden sm:inline text-sm whitespace-nowrap">Now showing</span>
+        <Button className="size-icon cursor-pointer hover:bg-gray-100">
           <ScanSquare />
         </Button>
-        <Button className={"size-icon cursor-pointer hover:bg-gray-100"}>
+        <Button className="size-icon cursor-pointer hover:bg-gray-100">
           <Moon />
         </Button>
       </div>

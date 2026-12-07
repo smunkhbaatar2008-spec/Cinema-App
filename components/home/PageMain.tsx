@@ -5,13 +5,11 @@ import { AllMovies } from "./AllMovies";
 
 export const PageMain = () => {
   return (
-    <main className="flex flex-col px-20 ">
+    <main className="flex flex-col gap-6 px-4 sm:px-8 sm:gap-8 lg:px-20 ">
       <FeaturedMovie />
-      <div className="flex flex-col gap-8">
-        <MovieSearch />
-        <HallsCategory />
-        <AllMovies />
-      </div>
+      <MovieSearch />
+      <HallsCategory />
+      <AllMovies />
     </main>
   );
 };

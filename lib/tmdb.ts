@@ -11,7 +11,6 @@ export const requestMovieData = async <T>(path: string): Promise<T> => {
     const result = await response.json();
     return result;
   } catch (error) {
-    console.log(error);
     throw error;
   }
 };
