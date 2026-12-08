@@ -2,14 +2,24 @@ import { FeaturedMovie } from "./FeaturedMovie";
 import { MovieSearch } from "./MovieSearch";
 import { HallsCategory } from "./HallsCategory";
 import { AllMovies } from "./AllMovies";
+import { getNowPlayingMovies } from "@/lib/tmdb";
 
-export const PageMain = () => {
+type PageMainProps = {
+  q?: string;
+  hall?: string;
+};
+
+export const PageMain = async ({ q, hall }: PageMainProps) => {
+  const movies = await getNowPlayingMovies();
+
+  const filteredMovies = q ? movies.filter((movie) => movie.title.toLowerCase().includes(q.toLowerCase())) : movies;
+
   return (
     <main className="flex flex-col gap-6 px-4 sm:px-8 sm:gap-8 lg:px-20 ">
       <FeaturedMovie />
-      <MovieSearch />
+      <MovieSearch count={filteredMovies.length} />
       <HallsCategory />
-      <AllMovies />
+      <AllMovies q={q} hall={hall} />
     </main>
   );
 };

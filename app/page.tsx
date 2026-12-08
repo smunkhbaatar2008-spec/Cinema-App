@@ -1,17 +1,21 @@
 import { PageFooter } from "@/components/home/PageFooter";
 import { PageHeader } from "@/components/home/PageHeader";
 import { PageMain } from "@/components/home/PageMain";
-import { getNowPlayingMovies, requestMovieData } from "@/lib/tmdb";
 
-const HomePage = async () => {
-  const movies = await getNowPlayingMovies;
+type HomePageProps = {
+  searchParams: Promise<{ q?: string; hall?: string }>;
+};
+
+const HomePage = async ({ searchParams }: HomePageProps) => {
+  const { q, hall } = await searchParams;
 
   return (
     <main className="w-screen flex flex-col">
       <PageHeader />
-      <PageMain />
+      <PageMain q={q} hall={hall} />
       <PageFooter />
     </main>
   );
 };
+
 export default HomePage;
