@@ -38,7 +38,7 @@ export const FeaturedMovie = async () => {
           Get tickets
           <ArrowRight />
         </Button>
-        <Button className="w-full sm:w-34 h-12 rounded-xl border border-white">
+        <Button className="w-full sm:w-34 h-12 rounded-xl border border-white dark:border-white/20">
           <CalendarDays />
           Browse lineup
         </Button>

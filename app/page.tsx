@@ -10,7 +10,7 @@ const HomePage = async ({ searchParams }: HomePageProps) => {
   const { q, hall } = await searchParams;
 
   return (
-    <main className="w-screen flex flex-col">
+    <main className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 sm:px-8 sm:gap-8">
       <PageHeader />
       <PageMain q={q} hall={hall} />
       <PageFooter />

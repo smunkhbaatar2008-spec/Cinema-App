@@ -1,22 +1,18 @@
-import { getNowPlayingMovies } from "@/lib/tmdb";
 import { MovieCard } from "./MovieCard";
+import type { getNowPlayingMovies } from "@/lib/tmdb";
 
 type AllMoviesProps = {
-  q?: string;
-  hall?: string;
+  movies: Awaited<ReturnType<typeof getNowPlayingMovies>>;
 };
 
-export const AllMovies = async ({ q, hall }: AllMoviesProps) => {
-  const movies = await getNowPlayingMovies();
-
-  const filteredMovies = movies.filter((movie) => {
-    const matchesQuery = q ? movie.title.toLowerCase().includes(q.toLowerCase()) : true;
-    return matchesQuery;
-  });
-
+export const AllMovies = ({ movies }: AllMoviesProps) => {
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
-      {filteredMovies.length === 0 ? <p className="col-span-full text-[#737373]">Kino oldsongui.</p> : filteredMovies.map((movie) => <MovieCard key={movie.id} movie={movie} />)}
+      {movies.length === 0 ? (
+        <p className="col-span-full text-[#737373]">Kino oldsongüi.</p>
+      ) : (
+        movies.map((movie) => <MovieCard key={movie.id} movie={movie} />)
+      )}
     </div>
   );
 };

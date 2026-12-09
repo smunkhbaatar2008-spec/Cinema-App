@@ -8,7 +8,7 @@ type MovieSearchProps = {
   count: number;
 };
 
-export const MovieSearch = ({count}:MovieSearchProps) => {
+export const MovieSearch = ({ count }: MovieSearchProps) => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [value, setValue] = useState(searchParams.get("q") ?? "");
@@ -30,7 +30,7 @@ export const MovieSearch = ({count}:MovieSearchProps) => {
         Now showing
         <p className="text-sm text-[#737373] font-normal whitespace-nowrap">{isPending ? "Searching..." : `${count} movies`}</p>
       </span>
-      <Input value={value} onChange={(event) => handleChange(event.target.value)} className="w-full sm:max-w-72 h-11" placeholder="Find your next movie…" />
+      <Input value={value} onChange={(event) => handleChange(event.target.value)} className="w-full sm:max-w-72 h-11 dark:border-white/10 border-[#D6D3D1] bg-transparent" placeholder="Find your next movie…" />
     </div>
   );
 };
